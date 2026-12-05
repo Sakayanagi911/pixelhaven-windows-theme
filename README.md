@@ -52,6 +52,16 @@
 - **Developer & Power-User Extras** — Ready-to-use **Windows Terminal** color schemes + RPG PowerShell prompt, **VS Code** 3-preset color theme extension, **TranslucentTB** preset config, and **Rainmeter** skin suite.
 - **100% Safe & Reversible** — Automatically backs up your original Windows settings before the first apply; click **RESTORE DEFAULT** anytime to revert cleanly.
 
+---
+
+## UI Previews
+
+### Permanent Browser Start Page (New Tab Extension — Brave, Chrome & Edge)
+<p align="center">
+  <img src="docs/screenshots/pixelhaven-startpage-en.png" alt="PixelHaven Browser Start Page" width="820" />
+</p>
+
+### Built-In RPG Desktop Status HUD
 <p align="center">
   <img src="docs/screenshots/pixelhaven-hud-en.png" alt="PixelHaven RPG Desktop HUD" width="320" />
 </p>
