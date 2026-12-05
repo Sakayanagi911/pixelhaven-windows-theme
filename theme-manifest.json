@@ -1,0 +1,11 @@
+{
+  "name": "PixelHaven - Retro Anime Arcade Windows Theme Suite",
+  "version": "3.1.0",
+  "license": "MIT",
+  "languages": ["en", "id"],
+  "presets": [
+    "Twilight Lo-Fi Arcade",
+    "Sakura JRPG Pastel",
+    "Cozy Neon Synthwave"
+  ]
+}

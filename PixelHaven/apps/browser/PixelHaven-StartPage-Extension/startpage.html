@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelHaven — Retro Anime Start Page</title>
+  <link rel="icon" href="assets/pixelhaven-logo.png" />
+  <style>
+    :root {
+      --bg: #161626;
+      --card: rgba(24, 24, 44, 0.80);
+      --card-solid: #202038;
+      --border: rgba(114, 108, 178, 0.55);
+      --primary: #FF7A90;
+      --mint: #64E2C6;
+      --gold: #FFD166;
+      --mana: #82B1FF;
+      --text: #F4F1FF;
+      --muted: #B8B3D8;
+      --wall: url('assets/twilight-arcade-desktop.png');
+    }
+    body[data-preset="sakura"] {
+      --bg: #1D1726; --card: rgba(34, 26, 48, 0.82); --card-solid: #282035;
+      --border: rgba(145, 108, 173, 0.55); --primary: #F79AC0; --mint: #8BE0B8;
+      --gold: #FFE099; --mana: #9CCBFF; --text: #FFF6FA; --muted: #D4BDD6;
+      --wall: url('assets/sakura-jrpg-desktop.png');
+    }
+    body[data-preset="neon"] {
+      --bg: #0F1424; --card: rgba(18, 25, 45, 0.82); --card-solid: #171F36;
+      --border: rgba(82, 114, 180, 0.58); --primary: #5CE1E6; --mint: #FF6EC7;
+      --gold: #FFCB57; --mana: #B388FF; --text: #EAF6FF; --muted: #9BB4D6;
+      --wall: url('assets/cozy-neon-desktop.png');
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 20% 20%, rgba(22, 22, 38, 0.34), rgba(14, 14, 26, 0.84)), var(--wall);
+      background-size: cover; background-position: center; background-attachment: fixed;
+      overflow-x: hidden; transition: background-color 0.35s ease;
+    }
+    #ambientCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .shell { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 22px 20px 36px; display: flex; flex-direction: column; gap: 18px; }
+    .mono { font-family: 'Consolas', 'Cascadia Mono', ui-monospace, monospace; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--card); border: 1.5px solid var(--border); backdrop-filter: blur(14px); border-radius: 14px; padding: 10px 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.6px; }
+    .brand-logo { width: 30px; height: 30px; image-rendering: pixelated; border-radius: 6px; }
+    .brand-owner { color: var(--gold); font-size: 14px; font-weight: 800; cursor: pointer; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .preset-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill { background: rgba(255, 255, 255, 0.06); color: var(--muted); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .pill:hover { color: var(--text); transform: translateY(-1px); }
+    .pill.active { background: var(--primary); color: #161626; border-color: var(--primary); }
+    .lang-pill { background: rgba(255,255,255,0.08); color: var(--gold); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: stretch; }
+    .card { background: var(--card); border: 1.5px solid var(--border); backdrop-filter: blur(16px); border-radius: 16px; padding: 18px 20px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
+    .clock-card { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .greeting { color: var(--gold); font-size: 13.5px; font-weight: 800; letter-spacing: 1px; }
+    .time-row { display: flex; align-items: baseline; gap: 6px; }
+    .time-hm { font-size: clamp(46px, 6vw, 68px); font-weight: 800; line-height: 1; letter-spacing: 2px; }
+    .time-sec { font-size: 24px; font-weight: 700; color: var(--primary); }
+    .date-line { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+    .search-engines { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .eng-btn { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05); color: var(--muted); cursor: pointer; }
+    .eng-btn.active { background: var(--mint); color: #161626; border-color: var(--mint); }
+    .search-form { display: flex; gap: 8px; }
+    .search-input { flex: 1; background: rgba(10, 10, 22, 0.68); border: 1.5px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 10px; font-size: 14px; outline: none; }
+    .search-input:focus { border-color: var(--primary); }
+    .btn { background: var(--primary); color: #161626; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 800; font-size: 12.5px; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease; }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.07); color: var(--text); border: 1px solid var(--border); }
+    .companion-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .companion-top { display: flex; gap: 14px; align-items: center; }
+    .avatar-box { width: 84px; height: 84px; border-radius: 14px; border: 2.5px solid var(--primary); overflow: hidden; flex-shrink: 0; cursor: pointer; background: var(--card-solid); transition: transform 0.2s ease; }
+    .avatar-box:hover { transform: scale(1.04) rotate(-2deg); }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+    .player-head { display: flex; justify-content: space-between; align-items: center; }
+    .lvl-badge { background: var(--primary); color: #161626; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+    .speech { background: rgba(12, 12, 26, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 12.5px; color: var(--text); line-height: 1.45; margin-top: 6px; }
+    .xp-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .xp-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .bar-track { height: 11px; border-radius: 6px; background: rgba(8, 8, 18, 0.75); border: 1px solid var(--border); overflow: hidden; padding: 1px; }
+    .bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--primary), var(--gold)); transition: width 0.35s ease; }
+    .audio-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .audio-btn { font-size: 11.5px; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06); color: var(--text); cursor: pointer; font-weight: 700; }
+    .audio-btn.on { background: var(--mint); color: #161626; border-color: var(--mint); }
+    .vol-slider { width: 78px; accent-color: var(--primary); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.8px; color: var(--gold); }
+    .quest-list { display: flex; flex-direction: column; gap: 7px; max-height: 210px; overflow-y: auto; margin-bottom: 10px; }
+    .quest-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 9px; background: rgba(12, 12, 26, 0.5); border: 1px solid rgba(255, 255, 255, 0.06); font-size: 13px; }
+    .quest-item.done span { text-decoration: line-through; color: var(--muted); }
+    .quest-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--mint); cursor: pointer; }
+    .quest-del { margin-left: auto; background: none; border: none; color: var(--muted); cursor: pointer; font-weight: 800; padding: 0 4px; }
+    .quest-del:hover { color: var(--primary); }
+    .pomo-display { text-align: center; padding: 14px 0 12px; }
+    .pomo-clock { font-size: 46px; font-weight: 800; letter-spacing: 2px; color: var(--text); }
+    .pomo-sub { color: var(--mint); font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .pomo-controls { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+    .diary-area { width: 100%; min-height: 175px; resize: vertical; background: rgba(10, 10, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 11px; color: var(--text); font-family: 'Segoe UI', sans-serif; font-size: 13px; line-height: 1.5; outline: none; }
+    .diary-area:focus { border-color: var(--mint); }
+    .bookmarks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
+    .bm-tile { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 11px; background: rgba(14, 14, 28, 0.62); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-weight: 600; font-size: 13px; transition: all 0.18s ease; }
+    .bm-tile:hover { border-color: var(--primary); transform: translateY(-2px); background: rgba(255, 255, 255, 0.08); }
+    .bm-dot { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #161626; flex-shrink: 0; }
+    @media (max-width: 900px) { .hero, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-preset="twilight">
+  <canvas id="ambientCanvas"></canvas>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand mono">
+        <img class="brand-logo" src="assets/pixelhaven-logo.png" alt="PixelHaven Logo" />
+        <span class="brand-owner" id="brandOwner" title="Click to rename">PLAYER 1</span>
+        <span style="color:var(--muted);">//</span>
+        <span>PIXELHAVEN RETRO ANIME</span>
+      </div>
+      <div class="topbar-right mono">
+        <div class="preset-pills">
+          <button type="button" class="pill active" data-set-preset="twilight">Twilight Arcade</button>
+          <button type="button" class="pill" data-set-preset="sakura">Sakura JRPG</button>
+          <button type="button" class="pill" data-set-preset="neon">Cozy Neon</button>
+        </div>
+        <button type="button" class="lang-pill" id="btnLangToggle" title="Switch English / Bahasa Indonesia">EN / ID</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card clock-card">
+        <div class="greeting mono" id="greeting">WELCOME BACK, PLAYER 1!</div>
+        <div class="time-row mono">
+          <div class="time-hm" id="clockHM">22:00</div>
+          <div class="time-sec" id="clockSec">:00</div>
+        </div>
+        <div class="date-line" id="dateLine">Saturday, 05 December 2026</div>
+
+        <div class="search-engines mono" id="engineBar">
+          <button type="button" class="eng-btn active" data-eng="google">Google</button>
+          <button type="button" class="eng-btn" data-eng="youtube">YouTube</button>
+          <button type="button" class="eng-btn" data-eng="steam">Steam</button>
+          <button type="button" class="eng-btn" data-eng="mal">MyAnimeList</button>
+          <button type="button" class="eng-btn" data-eng="github">GitHub</button>
+        </div>
+
+        <form class="search-form" id="searchForm">
+          <input class="search-input" id="searchInput" type="text" placeholder="Search games, anime, lo-fi beats, or press '/' to type..." autocomplete="off" />
+          <button class="btn mono" id="btnSearch" type="submit">SEARCH</button>
+        </form>
+      </div>
+
+      <div class="card companion-card">
+        <div class="companion-top">
+          <div class="avatar-box" id="avatarBox" title="Click for a cozy message!">
+            <img src="assets/companion-chibi.png" alt="PixelHaven Anime Companion" />
+          </div>
+          <div style="flex:1">
+            <div class="player-head">
+              <strong class="mono" id="playerLabel" style="font-size:15px;">PLAYER: PLAYER 1</strong>
+              <span class="mono lvl-badge" id="levelBadge">LV.1</span>
+            </div>
+            <div class="speech" id="companionSpeech">Welcome to PixelHaven! Click me for a cozy boost or turn on Rain &amp; 16-Bit Lo-Fi below~</div>
+          </div>
+        </div>
+
+        <div class="xp-wrap">
+          <div class="xp-head mono">
+            <span id="xpLabel" style="color:var(--gold);">DAILY EXP</span>
+            <span id="xpText" style="color:var(--muted);">35 / 100 XP</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="xpFill" style="width:35%"></div></div>
+        </div>
+
+        <div class="audio-row mono">
+          <span style="font-size:11px; color:var(--muted); font-weight:700;">COZY AUDIO:</span>
+          <button type="button" class="audio-btn" id="btnRain">Cozy Rain</button>
+          <button type="button" class="audio-btn" id="btnLofi">16-Bit Lo-Fi</button>
+          <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="45" title="Ambient Volume" />
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="card">
+        <div class="section-title mono">
+          <span id="questTitle">[*] DAILY QUESTS</span>
+          <span style="color:var(--mint);">+25 XP</span>
+        </div>
+        <div class="quest-list" id="questList"></div>
+        <form class="search-form" id="questForm">
+          <input class="search-input" id="questInput" style="padding:8px 11px; font-size:12.5px;" placeholder="Add a daily quest..." />
+          <button class="btn mono" type="submit" style="padding:8px 12px;">+ ADD</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="section-title mono">
+          <span id="pomoTitle">[*] FOCUS TIMER</span>
+          <span style="color:var(--primary);" id="pomoStatus">READY</span>
+        </div>
+        <div class="pomo-display">
+          <div class="pomo-sub mono" id="pomoModeLabel">BOSS FOCUS SESSION (25M)</div>
+          <div class="pomo-clock mono" id="pomoClock">25:00</div>
+          <div class="pomo-controls mono">
+            <button type="button" class="btn" id="pomoStartBtn">START</button>
+            <button type="button" class="btn btn-ghost" id="pomoSwitchBtn">INN 5M</button>
+            <button type="button" class="btn btn-ghost" id="pomoResetBtn">RESET</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title mono">
+          <span id="diaryTitle">[*] ADVENTURE DIARY</span>
+          <span id="diarySaved" style="color:var(--mint); font-size:11px;">AUTO-SAVED</span>
+        </div>
+        <textarea class="diary-area" id="diaryBox" placeholder="Jot down daily notes, anime watchlist, or project ideas... (auto-saved)"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title mono">
+        <span>[*] FAST TRAVEL PORTALS</span>
+        <span id="portalsSub" style="color:var(--muted); font-size:11px;">Everyday quick links</span>
+      </div>
+      <div class="bookmarks-grid" id="bookmarksGrid"></div>
+    </section>
+  </main>
+
+  <script src="preset-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://TranslucentTB.github.io/config.schema.json",
+  "desktop_appearance": { "accent": "acrylic", "color": "#16162699", "show_peek": true, "show_line": true },
+  "visible_window_appearance": { "enabled": true, "accent": "acrylic", "color": "#161626C2", "show_peek": true, "show_line": true },
+  "maximized_window_appearance": { "enabled": true, "accent": "acrylic", "color": "#161626DE", "show_peek": true, "show_line": true },
+  "start_opened_appearance": { "enabled": true, "accent": "acrylic", "color": "#202038D4", "show_peek": true, "show_line": false },
+  "search_opened_appearance": { "enabled": true, "accent": "acrylic", "color": "#202038D4", "show_peek": true, "show_line": false },
+  "battery_saver_appearance": { "enabled": true, "accent": "opaque", "color": "#161626FF", "show_peek": true, "show_line": true }
+}

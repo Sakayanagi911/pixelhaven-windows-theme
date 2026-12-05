@@ -1,0 +1,20 @@
+{
+  "name": "PixelHaven: Sakura JRPG Pastel",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1D1726", "editor.foreground": "#FFF6FA", "editorLineNumber.foreground": "#7D6291", "editorLineNumber.activeForeground": "#FFE099", "editorCursor.foreground": "#F79AC0", "editor.selectionBackground": "#4E3863AA", "editor.lineHighlightBackground": "#28203599",
+    "activityBar.background": "#171220", "activityBar.foreground": "#F79AC0", "activityBar.inactiveForeground": "#896F9E", "activityBarBadge.background": "#F79AC0", "activityBarBadge.foreground": "#1D1726",
+    "sideBar.background": "#221B2E", "sideBar.foreground": "#EDDDF0", "sideBar.border": "#3E2F54", "sideBarTitle.foreground": "#FFE099",
+    "statusBar.background": "#282036", "statusBar.foreground": "#FFF6FA", "statusBar.border": "#483661", "titleBar.activeBackground": "#191422", "titleBar.activeForeground": "#FFF6FA",
+    "tab.activeBackground": "#282035", "tab.inactiveBackground": "#191422", "tab.activeBorderTop": "#F79AC0", "tab.activeForeground": "#FFF6FA", "tab.inactiveForeground": "#A88FB8",
+    "panel.background": "#1C1625", "panel.border": "#3D2E52", "panelTitle.activeBorder": "#8BE0B8", "focusBorder": "#8BE0B8", "button.background": "#F79AC0", "button.foreground": "#1D1726"
+  },
+  "tokenColors": [
+    { "scope": ["comment"], "settings": { "foreground": "#9A7FB0", "fontStyle": "italic" } },
+    { "scope": ["keyword", "storage.type"], "settings": { "foreground": "#F79AC0" } },
+    { "scope": ["string"], "settings": { "foreground": "#8BE0B8" } },
+    { "scope": ["constant.numeric", "constant.language"], "settings": { "foreground": "#FFE099" } },
+    { "scope": ["entity.name.function"], "settings": { "foreground": "#9CCBFF" } },
+    { "scope": ["entity.name.type", "entity.name.class"], "settings": { "foreground": "#D7A6FF" } }
+  ]
+}

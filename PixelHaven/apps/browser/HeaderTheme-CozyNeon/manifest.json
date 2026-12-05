@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "version": "3.1.0",
+  "name": "PixelHaven Header — Cozy Neon Synthwave",
+  "description": "Vibrant Midnight Synth Blue & Arcade Cyan retro-anime header, tabs, toolbar, and omnibox theme for Brave, Chrome, and Edge.",
+  "theme": {
+    "images": { "theme_frame": "images/theme_frame.png", "theme_toolbar": "images/theme_toolbar.png" },
+    "colors": {
+      "frame": [19, 36, 82], "frame_inactive": [14, 26, 58], "toolbar": [16, 30, 66],
+      "tab_text": [234, 246, 255], "tab_background_text": [196, 226, 255], "tab_background_text_inactive": [136, 168, 212],
+      "bookmark_text": [255, 203, 87], "omnibox_background": [11, 20, 44], "omnibox_text": [234, 246, 255],
+      "toolbar_button_icon": [92, 225, 230], "ntp_background": [15, 20, 36], "ntp_text": [234, 246, 255], "ntp_link": [255, 110, 199]
+    },
+    "tints": { "buttons": [0.51, 0.85, 0.78] }
+  }
+}

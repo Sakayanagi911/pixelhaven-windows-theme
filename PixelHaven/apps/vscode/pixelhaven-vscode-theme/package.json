@@ -1,0 +1,16 @@
+{
+  "name": "pixelhaven-retro-anime-theme",
+  "displayName": "PixelHaven — Retro Anime Arcade Themes",
+  "description": "Cozy, colorful, eye-friendly retro gaming & anime color themes (Twilight Lo-Fi Arcade, Sakura JRPG Pastel, Cozy Neon Synthwave).",
+  "version": "3.1.0",
+  "publisher": "pixelhaven",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "PixelHaven: Twilight Lo-Fi Arcade", "uiTheme": "vs-dark", "path": "./themes/twilight-arcade-color-theme.json" },
+      { "label": "PixelHaven: Sakura JRPG Pastel", "uiTheme": "vs-dark", "path": "./themes/sakura-jrpg-color-theme.json" },
+      { "label": "PixelHaven: Cozy Neon Synthwave", "uiTheme": "vs-dark", "path": "./themes/cozy-neon-color-theme.json" }
+    ]
+  }
+}

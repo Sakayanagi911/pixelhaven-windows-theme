@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "version": "3.1.0",
+  "name": "PixelHaven Header — Sakura JRPG Pastel",
+  "description": "Vibrant Sakura Plum & Blossom Pink retro-anime header, tabs, toolbar, and omnibox theme for Brave, Chrome, and Edge.",
+  "theme": {
+    "images": { "theme_frame": "images/theme_frame.png", "theme_toolbar": "images/theme_toolbar.png" },
+    "colors": {
+      "frame": [74, 37, 87], "frame_inactive": [52, 26, 62], "toolbar": [58, 30, 71],
+      "tab_text": [255, 246, 250], "tab_background_text": [245, 212, 238], "tab_background_text_inactive": [188, 152, 186],
+      "bookmark_text": [255, 224, 153], "omnibox_background": [36, 20, 48], "omnibox_text": [255, 246, 250],
+      "toolbar_button_icon": [247, 154, 192], "ntp_background": [29, 23, 38], "ntp_text": [255, 246, 250], "ntp_link": [139, 224, 184]
+    },
+    "tints": { "buttons": [0.93, 0.85, 0.80] }
+  }
+}

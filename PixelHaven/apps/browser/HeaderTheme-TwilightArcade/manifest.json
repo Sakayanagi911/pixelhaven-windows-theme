@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "version": "3.1.0",
+  "name": "PixelHaven Header — Twilight Lo-Fi Arcade",
+  "description": "Vibrant Twilight Violet & Coral retro-anime header, tabs, toolbar, and omnibox theme for Brave, Chrome, and Edge.",
+  "theme": {
+    "images": { "theme_frame": "images/theme_frame.png", "theme_toolbar": "images/theme_toolbar.png" },
+    "colors": {
+      "frame": [43, 34, 84], "frame_inactive": [30, 25, 58], "toolbar": [35, 29, 69],
+      "tab_text": [255, 246, 255], "tab_background_text": [224, 214, 255], "tab_background_text_inactive": [168, 158, 206],
+      "bookmark_text": [255, 209, 102], "omnibox_background": [24, 20, 48], "omnibox_text": [244, 241, 255],
+      "toolbar_button_icon": [255, 122, 144], "ntp_background": [22, 22, 38], "ntp_text": [244, 241, 255], "ntp_link": [100, 226, 198]
+    },
+    "tints": { "buttons": [0.97, 0.90, 0.78] }
+  }
+}

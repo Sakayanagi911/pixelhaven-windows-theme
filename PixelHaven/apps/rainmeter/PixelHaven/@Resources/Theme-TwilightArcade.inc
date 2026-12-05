@@ -1,0 +1,12 @@
+[Variables]
+BgColor=22,22,38,220
+CardColor=32,32,56,235
+BorderColor=73,70,122,255
+AccentPrimary=255,122,144,255
+AccentMint=100,226,198,255
+AccentGold=255,209,102,255
+AccentMana=130,177,255,255
+TextPrimary=244,241,255,255
+TextMuted=184,179,216,255
+BarBack=18,18,32,220
+PresetLabel=PIXELHAVEN // TWILIGHT ARCADE

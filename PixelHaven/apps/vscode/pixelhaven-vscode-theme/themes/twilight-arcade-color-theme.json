@@ -1,0 +1,20 @@
+{
+  "name": "PixelHaven: Twilight Lo-Fi Arcade",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#161626", "editor.foreground": "#F4F1FF", "editorLineNumber.foreground": "#635E91", "editorLineNumber.activeForeground": "#FFD166", "editorCursor.foreground": "#FF7A90", "editor.selectionBackground": "#3A3768AA", "editor.lineHighlightBackground": "#20203899",
+    "activityBar.background": "#121220", "activityBar.foreground": "#FF7A90", "activityBar.inactiveForeground": "#7670A3", "activityBarBadge.background": "#FF7A90", "activityBarBadge.foreground": "#161626",
+    "sideBar.background": "#1A1A2E", "sideBar.foreground": "#D7D2F2", "sideBar.border": "#2E2C52", "sideBarTitle.foreground": "#FFD166",
+    "statusBar.background": "#1E1C36", "statusBar.foreground": "#F4F1FF", "statusBar.border": "#363360", "titleBar.activeBackground": "#141424", "titleBar.activeForeground": "#F4F1FF",
+    "tab.activeBackground": "#202038", "tab.inactiveBackground": "#141424", "tab.activeBorderTop": "#FF7A90", "tab.activeForeground": "#F4F1FF", "tab.inactiveForeground": "#8B86B8",
+    "panel.background": "#151526", "panel.border": "#2F2D54", "panelTitle.activeBorder": "#64E2C6", "focusBorder": "#64E2C6", "button.background": "#FF7A90", "button.foreground": "#161626"
+  },
+  "tokenColors": [
+    { "scope": ["comment"], "settings": { "foreground": "#7E79AD", "fontStyle": "italic" } },
+    { "scope": ["keyword", "storage.type"], "settings": { "foreground": "#FF7A90" } },
+    { "scope": ["string"], "settings": { "foreground": "#64E2C6" } },
+    { "scope": ["constant.numeric", "constant.language"], "settings": { "foreground": "#FFD166" } },
+    { "scope": ["entity.name.function"], "settings": { "foreground": "#82B1FF" } },
+    { "scope": ["entity.name.type", "entity.name.class"], "settings": { "foreground": "#C39BFF" } }
+  ]
+}

@@ -1,0 +1,14 @@
+# OS & temporary files
+Thumbs.db
+desktop.ini
+*.bak
+*.log
+*.tmp
+.DS_Store
+
+# Local user state (never commit personal data)
+app-config-*.json
+hud-state.json
+active-preset.json
+backup/
+active-stamped-wallpaper.png

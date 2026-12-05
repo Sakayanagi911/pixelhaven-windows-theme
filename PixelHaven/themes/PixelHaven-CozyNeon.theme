@@ -1,0 +1,51 @@
+[Theme]
+DisplayName=PixelHaven - Cozy Neon Synthwave
+ThemeId={8B5A2D10-7C4E-4F31-A901-202600000003}
+
+[CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}\DefaultIcon]
+DefaultValue=%LOCALAPPDATA%\PixelHaven\icons\this-pc.ico
+
+[CLSID\{59031A47-3F72-44A7-89C5-5595FE6B30EE}\DefaultIcon]
+DefaultValue=%LOCALAPPDATA%\PixelHaven\icons\user-folder.ico
+
+[CLSID\{645FF040-5081-101B-9F08-00AA002F954E}\DefaultIcon]
+Full=%LOCALAPPDATA%\PixelHaven\icons\recycle-full.ico
+Empty=%LOCALAPPDATA%\PixelHaven\icons\recycle-empty.ico
+
+[Control Panel\Cursors]
+AppStarting=%LOCALAPPDATA%\PixelHaven\cursors\AppStarting.ani
+Arrow=%LOCALAPPDATA%\PixelHaven\cursors\Arrow.cur
+Crosshair=%LOCALAPPDATA%\PixelHaven\cursors\Cross.cur
+Hand=%LOCALAPPDATA%\PixelHaven\cursors\Hand.cur
+Help=%LOCALAPPDATA%\PixelHaven\cursors\Help.cur
+IBeam=%LOCALAPPDATA%\PixelHaven\cursors\IBeam.cur
+No=%LOCALAPPDATA%\PixelHaven\cursors\No.cur
+NWPen=%LOCALAPPDATA%\PixelHaven\cursors\NWPen.cur
+SizeAll=%LOCALAPPDATA%\PixelHaven\cursors\SizeAll.cur
+SizeNESW=%LOCALAPPDATA%\PixelHaven\cursors\SizeNESW.cur
+SizeNS=%LOCALAPPDATA%\PixelHaven\cursors\SizeNS.cur
+SizeNWSE=%LOCALAPPDATA%\PixelHaven\cursors\SizeNWSE.cur
+SizeWE=%LOCALAPPDATA%\PixelHaven\cursors\SizeWE.cur
+UpArrow=%LOCALAPPDATA%\PixelHaven\cursors\UpArrow.cur
+Wait=%LOCALAPPDATA%\PixelHaven\cursors\Wait.ani
+DefaultValue=PixelHaven Retro Pixel
+
+[Control Panel\Desktop]
+Wallpaper=%LOCALAPPDATA%\PixelHaven\wallpapers\cozy-neon-desktop.png
+TileWallpaper=0
+WallpaperStyle=10
+
+[VisualStyles]
+Path=%SystemRoot%\resources\themes\Aero\Aero.msstyles
+ColorStyle=NormalColor
+Size=NormalSize
+AutoColorization=0
+ColorizationColor=0XC45CE1E6
+SystemMode=Dark
+AppMode=Dark
+
+[MasterThemeSelector]
+MTSM=RJSPBS
+
+[Sounds]
+SchemeName=PixelHaven Retro 16-Bit

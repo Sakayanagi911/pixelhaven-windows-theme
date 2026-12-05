@@ -1,0 +1,22 @@
+{
+  "schemes": [
+    {
+      "name": "PixelHaven - Twilight Lo-Fi Arcade",
+      "background": "#161626", "foreground": "#F4F1FF", "cursorColor": "#FF7A90", "selectionBackground": "#3A3768",
+      "black": "#1E1E34", "red": "#FF7A90", "green": "#64E2C6", "yellow": "#FFD166", "blue": "#82B1FF", "purple": "#C39BFF", "cyan": "#74EBD5", "white": "#E6E1FF",
+      "brightBlack": "#59558A", "brightRed": "#FF98AA", "brightGreen": "#8CF2DA", "brightYellow": "#FFE294", "brightBlue": "#A8C9FF", "brightPurple": "#D8BCFF", "brightCyan": "#9FF6E8", "brightWhite": "#FFFFFF"
+    },
+    {
+      "name": "PixelHaven - Sakura JRPG Pastel",
+      "background": "#1D1726", "foreground": "#FFF6FA", "cursorColor": "#F79AC0", "selectionBackground": "#4B3761",
+      "black": "#292038", "red": "#F79AC0", "green": "#8BE0B8", "yellow": "#FFE099", "blue": "#9CCBFF", "purple": "#D7A6FF", "cyan": "#8CE8E0", "white": "#F5E9F4",
+      "brightBlack": "#745B8A", "brightRed": "#FFB8D4", "brightGreen": "#AFF0D1", "brightYellow": "#FFECB8", "brightBlue": "#BDE0FF", "brightPurple": "#E7C7FF", "brightCyan": "#B5F5EF", "brightWhite": "#FFFFFF"
+    },
+    {
+      "name": "PixelHaven - Cozy Neon Synthwave",
+      "background": "#0F1424", "foreground": "#EAF6FF", "cursorColor": "#5CE1E6", "selectionBackground": "#2A3961",
+      "black": "#182038", "red": "#FF6EC7", "green": "#5CE1E6", "yellow": "#FFCB57", "blue": "#7AA8FF", "purple": "#B388FF", "cyan": "#6EF2F6", "white": "#DCEEFF",
+      "brightBlack": "#526899", "brightRed": "#FF97D8", "brightGreen": "#8CF0F4", "brightYellow": "#FFDF8A", "brightBlue": "#A3C4FF", "brightPurple": "#CEB0FF", "brightCyan": "#A3FAFC", "brightWhite": "#FFFFFF"
+    }
+  ]
+}
