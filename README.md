@@ -21,7 +21,7 @@
 
 ## Overview
 
-**PixelHaven** transforms your entire Windows desktop, File Explorer headers, folder shapes, taskbar, cursors, system sounds, browser, terminal, and VS Code in **1 click** — powered by a lightweight (~138 KB) native C# WPF app (`PixelHaven.exe`) with **zero external runtime dependencies** and **automatic backup & 1-click Restore to Windows Default**.
+**PixelHaven** transforms your entire Windows desktop, File Explorer headers, folder shapes, taskbar, cursors, system sounds, browser, terminal, and VS Code in **1 click** — powered by a lightweight (~149 KB) native C# WPF app (`PixelHaven.exe`) with **zero external runtime dependencies** and **automatic backup & 1-click Restore to Windows Default**.
 
 ### 3 Curated Eye-Friendly Presets
 
@@ -42,7 +42,7 @@
 ## Features
 
 - **1-Click Native Theme Engine (< 1s, Zero Hang)** — Built directly in native C# using Windows 11 `IDesktopWallpaper` COM, `DwmSetWindowAttribute`, and non-blocking Win32 notifications.
-- **Custom Player Name & Bilingual UI (`EN` / `ID`)** — Edit your name right inside the app header to personalize the RPG Desktop HUD, Taskbar badge, Browser Start Page, and optional dynamic wallpaper nameplate stamp; switch between **English** and **Bahasa Indonesia** live.
+- **Custom Player Name, Dynamic Crowned Crest Logo & Bilingual UI (`EN` / `ID`)** — Edit your name right inside the app header to personalize the **Crowned Pixel Arcade Crest** (app logo, window/taskbar icon, tray icon, shortcut, and Start Page automatically adapt to your first initial!), RPG Desktop HUD, Taskbar badge, Browser Start Page, and optional dynamic wallpaper nameplate stamp; switch between **English** and **Bahasa Indonesia** live.
 - **Automatic Desktop Wallpaper + Built-In Picker** — Switches desktop wallpaper automatically per preset, includes 4 curated 1920×1080 wallpapers (including a dedicated starry rooftop Lock Screen), supports custom local image files (`+ FILE`), and optional live name-badge stamping.
 - **Colored File Explorer & App Headers + Retro Pixel Folder Shapes** — Live `DwmSetWindowAttribute` window caption & border styling + full 32-byte Windows `AccentPalette` + **18 multi-resolution pixel-art `.ico` icons** (global closed/open retro cartridge folder shapes per preset, plus Documents, Downloads, Pictures, Music, Videos, This PC CRT, User Folder, and RPG Treasure Chest Recycle Bin).
 - **5 Live Taskbar Styles** — Instant switch between **Neon + Name**, **Neon Line**, **Arcade Frame**, **Glass (Acrylic / TranslucentTB)**, and **Solid Color**.

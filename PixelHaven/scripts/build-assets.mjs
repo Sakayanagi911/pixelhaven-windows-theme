@@ -430,24 +430,73 @@ function makeRetroFolder(tabCol, bodyTop, bodyMain, bodyShade, accentCol, isOpen
 }
 
 function buildPixelHavenLogoAndIcons() {
-  // 1. SIGNATURE PIXELHAVEN CREST LOGO (pixelhaven-hub.ico + 512x512 pixelhaven-logo.png)
+  // 1. SIGNATURE PIXELHAVEN CROWNED ARCADE CREST LOGO (pixelhaven-hub.ico + 512x512 pixelhaven-logo.png)
   {
     const c = new PixelCanvas(32, 32);
-    c.rect(5, 2, 22, 28, IP.O);
-    c.rect(6, 3, 20, 26, '#EAE4FF');
-    c.rect(6, 3, 20, 2, '#FFFFFF');
-    c.rect(24, 3, 2, 26, '#C4BCE6');
-    c.rect(6, 27, 20, 2, '#C4BCE6');
-    c.rect(8, 5, 16, 12, IP.O);
-    c.rect(9, 6, 14, 10, IP.D);
-    c.drawGrid(['.CC.CC.','CHCCCCC','CCCCCCC','.CCCCC.','..CCC..','...C...'], IP, 12, 8, 1);
-    c.rect(9, 7, 1, 1, IP.M);
-    c.rect(10, 19, 2, 6, IP.O); c.rect(8, 21, 6, 2, IP.O); c.rect(10, 21, 2, 2, IP.S);
-    c.rect(20, 19, 3, 3, IP.O); c.rect(21, 20, 1, 1, IP.C);
-    c.rect(17, 21, 3, 3, IP.O); c.rect(18, 22, 1, 1, IP.M);
-    c.rect(13, 25, 2, 1, IP.G); c.rect(16, 25, 2, 1, IP.C);
+    const crestPalette = {
+      O: '#161626', G: '#FFD166', H: '#FFF4CC', C: '#FF7A90',
+      S: '#2F2C57', M: '#64E2C6', D: '#1B1A33', W: '#FAF7FF',
+    };
+    c.drawGrid([
+      '................................',
+      '................................',
+      '..........OOOOOGGOOOOO..........',
+      '..........OGGOOGGOOGGO..........',
+      '..........OGGOOGGOOGGO..........',
+      '..........OHHHHHHHHHHO..........',
+      '......OOOOOOOOOOOOOOOOOOOO......',
+      '.....OOOOOOOOOOOOOOOOOOOOOO.G...',
+      '....OCCCCCCCCCCCCCCCCCCCCCCGG...',
+      '....OCSSSSSSSSSSSSSSSSSSSSCO....',
+      '..HHOCSMSSSSSSSSSSSSSSSSMSCO....',
+      '..HHOCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCOMM..',
+      '....OCDDDDDDDDDDDDDDDDDDDDCOMM..',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCDGDDDDDDDDDDDDDDDDGDCO....',
+      '....OCDDDDDDDDDDDDDDDDDDDDCO....',
+      '....OCCCCCCCCCCCCCCCCCCCCCCO....',
+      '.....OOOOOOOOOOOOOOOOOOOOOO.....',
+      '......OOOOOOOOOOOOOOOOOOOO......',
+      '................................',
+      '................................',
+      '................................',
+    ], crestPalette, 0, 0, 1);
+    // Bold PixelHaven 'P' monogram (same 3-tone W/M/H/G shading as dynamic per-player crests!)
+    c.drawGrid([
+      'WWWWWWWW..',
+      'MMMMMMMMM.',
+      'WWMM...MMM',
+      'WWMM...MMM',
+      'WWMM...MMM',
+      'WWMM...MMM',
+      'WWMMMMMMM.',
+      'WWMMMMMM..',
+      'WWMM......',
+      'WWMM......',
+      'HHHHHH....',
+      'GGGGGG....',
+      'GGGGGG....',
+    ], crestPalette, 11, 11, 1);
     fs.writeFileSync(path.join(ICONS_DIR, 'pixelhaven-hub.ico'), encodeMultiIco(c));
-    fs.writeFileSync(path.join(ARTWORK_DIR, 'pixelhaven-logo.png'), encodePNG(c.scaleNearest(512, 512)));
+    const logoPng = encodePNG(c.scaleNearest(512, 512));
+    fs.writeFileSync(path.join(ARTWORK_DIR, 'pixelhaven-logo.png'), logoPng);
+    for (const mirror of [
+      path.join(ROOT, 'startpage', 'assets', 'pixelhaven-logo.png'),
+      path.join(BROWSER_DIR, 'PixelHaven-StartPage-Extension', 'assets', 'pixelhaven-logo.png'),
+      path.join(ROOT, 'apps', 'rainmeter', 'PixelHaven', '@Resources', 'pixelhaven-logo.png'),
+    ]) {
+      if (fs.existsSync(path.dirname(mirror))) fs.writeFileSync(mirror, logoPng);
+    }
   }
 
   // 3. this-pc.ico — Kawaii Retro CRT Gaming PC + golden 'I' badge on console

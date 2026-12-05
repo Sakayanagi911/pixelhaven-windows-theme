@@ -542,6 +542,357 @@ namespace PixelHavenApp
     }
 
     // =========================================================================
+    // DYNAMIC CROWNED PIXEL ARCADE CREST GENERATOR (ADAPTS TO ANY PLAYER NAME!)
+    // =========================================================================
+    public class CrestBundle
+    {
+        public BitmapImage WpfBitmap;
+        public Drawing.Icon TrayIcon;
+        public string IcoPath;
+        public char Initial;
+    }
+
+    public static class PixelCrestGenerator
+    {
+        private static readonly string[] BaseCrest = {
+            "................................",
+            "................................",
+            "..........OOOOOGGOOOOO..........",
+            "..........OGGOOGGOOGGO..........",
+            "..........OGGOOGGOOGGO..........",
+            "..........OHHHHHHHHHHO..........",
+            "......OOOOOOOOOOOOOOOOOOOO......",
+            ".....OOOOOOOOOOOOOOOOOOOOOO.G...",
+            "....OCCCCCCCCCCCCCCCCCCCCCCGG...",
+            "....OCSSSSSSSSSSSSSSSSSSSSCO....",
+            "..HHOCSMSSSSSSSSSSSSSSSSMSCO....",
+            "..HHOCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCOMM..",
+            "....OCDDDDDDDDDDDDDDDDDDDDCOMM..",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCDGDDDDDDDDDDDDDDDDGDCO....",
+            "....OCDDDDDDDDDDDDDDDDDDDDCO....",
+            "....OCCCCCCCCCCCCCCCCCCCCCCO....",
+            ".....OOOOOOOOOOOOOOOOOOOOOO.....",
+            "......OOOOOOOOOOOOOOOOOOOO......",
+            "................................",
+            "................................",
+            "................................"
+        };
+
+        private static readonly string[] CustomI = {
+            "WWWWWWWWWW",
+            "MMMMMMMMMM",
+            "MMMMMMMMMM",
+            "...WWMM...",
+            "...WWMM...",
+            "...WWMM...",
+            "...WWMM...",
+            "...WWMM...",
+            "...WWMM...",
+            "...WWMM...",
+            "HHHHHHHHHH",
+            "GGGGGGGGGG",
+            "GGGGGGGGGG"
+        };
+
+        private static readonly string[] CustomP = {
+            "WWWWWWWW..",
+            "MMMMMMMMM.",
+            "WWMM...MMM",
+            "WWMM...MMM",
+            "WWMM...MMM",
+            "WWMM...MMM",
+            "WWMMMMMMM.",
+            "WWMMMMMM..",
+            "WWMM......",
+            "WWMM......",
+            "HHHHHH....",
+            "GGGGGG....",
+            "GGGGGG...."
+        };
+
+        private static readonly Dictionary<char, string[]> Glyphs5x7 = new Dictionary<char, string[]>
+        {
+            { 'A', new[] { "01110","11011","11011","11111","11011","11011","11011" } },
+            { 'B', new[] { "11110","11011","11011","11110","11011","11011","11110" } },
+            { 'C', new[] { "01111","11000","11000","11000","11000","11000","01111" } },
+            { 'D', new[] { "11110","11011","11011","11011","11011","11011","11110" } },
+            { 'E', new[] { "11111","11000","11000","11110","11000","11000","11111" } },
+            { 'F', new[] { "11111","11000","11000","11110","11000","11000","11000" } },
+            { 'G', new[] { "01111","11000","11000","11011","11011","11011","01111" } },
+            { 'H', new[] { "11011","11011","11011","11111","11011","11011","11011" } },
+            { 'J', new[] { "00111","00011","00011","00011","11011","11011","01110" } },
+            { 'K', new[] { "11011","11011","11110","11100","11110","11011","11011" } },
+            { 'L', new[] { "11000","11000","11000","11000","11000","11000","11111" } },
+            { 'M', new[] { "11011","11111","11111","10101","10001","10001","10001" } },
+            { 'N', new[] { "11011","11111","11111","11111","11011","11011","11011" } },
+            { 'O', new[] { "01110","11011","11011","11011","11011","11011","01110" } },
+            { 'Q', new[] { "01110","11011","11011","11011","11111","11011","01101" } },
+            { 'R', new[] { "11110","11011","11011","11110","11110","11011","11011" } },
+            { 'S', new[] { "01111","11000","11000","01110","00011","00011","11110" } },
+            { 'T', new[] { "11111","11111","00100","00100","00100","00100","01110" } },
+            { 'U', new[] { "11011","11011","11011","11011","11011","11011","01110" } },
+            { 'V', new[] { "11011","11011","11011","11011","11011","01110","00100" } },
+            { 'W', new[] { "10001","10001","10001","10101","11111","11111","11011" } },
+            { 'X', new[] { "11011","11011","01110","00100","01110","11011","11011" } },
+            { 'Y', new[] { "11011","11011","01110","00100","00100","00100","01110" } },
+            { 'Z', new[] { "11111","00011","00110","01100","11000","11000","11111" } },
+            { '0', new[] { "01110","11011","11011","11011","11011","11011","01110" } },
+            { '1', new[] { "01110","11110","00110","00110","00110","00110","11111" } },
+            { '2', new[] { "01110","11011","00011","00110","01100","11000","11111" } },
+            { '3', new[] { "11110","00011","00011","01110","00011","00011","11110" } },
+            { '4', new[] { "11011","11011","11011","11111","00011","00011","00011" } },
+            { '5', new[] { "11111","11000","11110","00011","00011","11011","01110" } },
+            { '6', new[] { "01110","11000","11110","11011","11011","11011","01110" } },
+            { '7', new[] { "11111","00011","00110","00110","01100","01100","01100" } },
+            { '8', new[] { "01110","11011","11011","01110","11011","11011","01110" } },
+            { '9', new[] { "01110","11011","11011","01111","00011","00011","01110" } }
+        };
+
+        private static Drawing.Color PaletteColor(char ch)
+        {
+            switch (ch)
+            {
+                case 'O': return Drawing.Color.FromArgb(255, 0x16, 0x16, 0x26);
+                case 'G': return Drawing.Color.FromArgb(255, 0xFF, 0xD1, 0x66);
+                case 'H': return Drawing.Color.FromArgb(255, 0xFF, 0xF4, 0xCC);
+                case 'C': return Drawing.Color.FromArgb(255, 0xFF, 0x7A, 0x90);
+                case 'S': return Drawing.Color.FromArgb(255, 0x2F, 0x2C, 0x57);
+                case 'M': return Drawing.Color.FromArgb(255, 0x64, 0xE2, 0xC6);
+                case 'D': return Drawing.Color.FromArgb(255, 0x1B, 0x1A, 0x33);
+                case 'W': return Drawing.Color.FromArgb(255, 0xFA, 0xF7, 0xFF);
+                default:  return Drawing.Color.FromArgb(0, 0, 0, 0);
+            }
+        }
+
+        public static char GetInitial(string playerName)
+        {
+            if (!string.IsNullOrWhiteSpace(playerName))
+            {
+                foreach (char c in playerName.Trim())
+                {
+                    char u = char.ToUpperInvariant(c);
+                    if ((u >= 'A' && u <= 'Z') || (u >= '0' && u <= '9')) return u;
+                }
+            }
+            return 'P';
+        }
+
+        private static Drawing.Bitmap RenderBase32(char initial)
+        {
+            var bmp = new Drawing.Bitmap(32, 32, Drawing.Imaging.PixelFormat.Format32bppArgb);
+            for (int y = 0; y < 32; y++)
+                for (int x = 0; x < 32; x++)
+                    bmp.SetPixel(x, y, PaletteColor(BaseCrest[y][x]));
+
+            if (initial == 'I' || initial == 'P')
+            {
+                string[] grid = (initial == 'I') ? CustomI : CustomP;
+                for (int r = 0; r < grid.Length; r++)
+                    for (int c = 0; c < grid[r].Length; c++)
+                        if (grid[r][c] != '.') bmp.SetPixel(11 + c, 11 + r, PaletteColor(grid[r][c]));
+                return bmp;
+            }
+
+            string[] g5 = Glyphs5x7.ContainsKey(initial) ? Glyphs5x7[initial] : Glyphs5x7['A'];
+            for (int r = 0; r < 7; r++)
+            {
+                for (int c = 0; c < 5; c++)
+                {
+                    if (g5[r][c] != '1') continue;
+                    bool leftEdge = (c == 0 || g5[r][c - 1] != '1');
+                    int px = 11 + c * 2;
+                    if (r == 0)
+                    {
+                        bmp.SetPixel(px, 11, PaletteColor('W')); bmp.SetPixel(px + 1, 11, PaletteColor('W'));
+                        bmp.SetPixel(px, 12, PaletteColor('M')); bmp.SetPixel(px + 1, 12, PaletteColor('M'));
+                    }
+                    else if (r <= 4)
+                    {
+                        int py = 11 + r * 2;
+                        Drawing.Color cL = leftEdge ? PaletteColor('W') : PaletteColor('M');
+                        Drawing.Color cR = PaletteColor('M');
+                        bmp.SetPixel(px, py, cL); bmp.SetPixel(px + 1, py, cR);
+                        bmp.SetPixel(px, py + 1, cL); bmp.SetPixel(px + 1, py + 1, cR);
+                    }
+                    else if (r == 5)
+                    {
+                        bmp.SetPixel(px, 21, PaletteColor('H')); bmp.SetPixel(px + 1, 21, PaletteColor('H'));
+                    }
+                    else
+                    {
+                        bmp.SetPixel(px, 22, PaletteColor('G')); bmp.SetPixel(px + 1, 22, PaletteColor('G'));
+                        bmp.SetPixel(px, 23, PaletteColor('G')); bmp.SetPixel(px + 1, 23, PaletteColor('G'));
+                    }
+                }
+            }
+            return bmp;
+        }
+
+        private static Drawing.Bitmap ScaleNearest(Drawing.Bitmap src, int size)
+        {
+            var dst = new Drawing.Bitmap(size, size, Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Drawing.Graphics.FromImage(dst))
+            {
+                g.InterpolationMode = Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+                g.PixelOffsetMode = Drawing.Drawing2D.PixelOffsetMode.Half;
+                g.SmoothingMode = Drawing.Drawing2D.SmoothingMode.None;
+                g.CompositingQuality = Drawing.Drawing2D.CompositingQuality.HighSpeed;
+                g.Clear(Drawing.Color.Transparent);
+                g.DrawImage(src, new Drawing.Rectangle(0, 0, size, size), new Drawing.Rectangle(0, 0, src.Width, src.Height), Drawing.GraphicsUnit.Pixel);
+            }
+            return dst;
+        }
+
+        private static byte[] EncodeDibFrame(Drawing.Bitmap bmp)
+        {
+            int w = bmp.Width, h = bmp.Height;
+            int xorSize = w * h * 4;
+            int maskStride = ((w + 31) / 32) * 4;
+            int maskSize = maskStride * h;
+            using (var ms = new MemoryStream(40 + xorSize + maskSize))
+            using (var bw = new BinaryWriter(ms))
+            {
+                bw.Write(40); bw.Write(w); bw.Write(h * 2); bw.Write((ushort)1); bw.Write((ushort)32);
+                bw.Write(0); bw.Write(xorSize + maskSize); bw.Write(0); bw.Write(0); bw.Write(0); bw.Write(0);
+                for (int y = h - 1; y >= 0; y--)
+                {
+                    for (int x = 0; x < w; x++)
+                    {
+                        var px = bmp.GetPixel(x, y);
+                        bw.Write(px.B); bw.Write(px.G); bw.Write(px.R); bw.Write(px.A);
+                    }
+                }
+                byte[] mask = new byte[maskSize];
+                for (int y = h - 1; y >= 0; y--)
+                {
+                    int row = (h - 1 - y) * maskStride;
+                    for (int x = 0; x < w; x++)
+                        if (bmp.GetPixel(x, y).A < 128) mask[row + (x >> 3)] |= (byte)(0x80 >> (x & 7));
+                }
+                bw.Write(mask);
+                return ms.ToArray();
+            }
+        }
+
+        private static byte[] EncodePngBytes(Drawing.Bitmap bmp)
+        {
+            using (var ms = new MemoryStream()) { bmp.Save(ms, Drawing.Imaging.ImageFormat.Png); return ms.ToArray(); }
+        }
+
+        private static byte[] BuildMultiIco(Drawing.Bitmap base32)
+        {
+            var frames = new List<Tuple<int, byte[]>>();
+            foreach (int sz in new[] { 16, 32, 48 })
+            {
+                using (var b = (sz == 32) ? new Drawing.Bitmap(base32) : ScaleNearest(base32, sz))
+                    frames.Add(Tuple.Create(sz, EncodeDibFrame(b)));
+            }
+            using (var b256 = ScaleNearest(base32, 256))
+                frames.Add(Tuple.Create(256, EncodePngBytes(b256)));
+
+            using (var ms = new MemoryStream())
+            using (var bw = new BinaryWriter(ms))
+            {
+                bw.Write((ushort)0); bw.Write((ushort)1); bw.Write((ushort)frames.Count);
+                int offset = 6 + frames.Count * 16;
+                foreach (var f in frames)
+                {
+                    bw.Write((byte)(f.Item1 >= 256 ? 0 : f.Item1));
+                    bw.Write((byte)(f.Item1 >= 256 ? 0 : f.Item1));
+                    bw.Write((byte)0); bw.Write((byte)0);
+                    bw.Write((ushort)1); bw.Write((ushort)32);
+                    bw.Write(f.Item2.Length); bw.Write(offset);
+                    offset += f.Item2.Length;
+                }
+                foreach (var f in frames) bw.Write(f.Item2);
+                return ms.ToArray();
+            }
+        }
+
+        public static void UpdateShortcutIcons(string icoPath)
+        {
+            if (string.IsNullOrEmpty(icoPath) || !File.Exists(icoPath)) return;
+            try
+            {
+                var candidates = new List<string> {
+                    System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "PixelHaven.lnk"),
+                    System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), @"OneDrive\Desktop\PixelHaven.lnk"),
+                    System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "PixelHaven-HUD.lnk")
+                };
+                dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+                bool changed = false;
+                foreach (string lnk in candidates.Distinct(StringComparer.OrdinalIgnoreCase))
+                {
+                    if (!File.Exists(lnk)) continue;
+                    try { dynamic sc = shell.CreateShortcut(lnk); sc.IconLocation = icoPath + ",0"; sc.Save(); changed = true; } catch { }
+                }
+                if (changed) NativeWin32.SHChangeNotify(0x08000000, 0x0000, IntPtr.Zero, IntPtr.Zero);
+            }
+            catch { }
+        }
+
+        public static CrestBundle Build(string playerName, bool updateShortcuts)
+        {
+            char init = GetInitial(playerName);
+            string icoPath = AppPaths.Installed("icons", "player-crest.ico");
+            string pngPath = AppPaths.Installed("artwork", "player-crest.png");
+            try
+            {
+                using (var base32 = RenderBase32(init))
+                {
+                    byte[] icoBytes = BuildMultiIco(base32);
+                    byte[] png256, png512;
+                    using (var b256 = ScaleNearest(base32, 256)) png256 = EncodePngBytes(b256);
+                    using (var b512 = ScaleNearest(base32, 512)) png512 = EncodePngBytes(b512);
+
+                    try
+                    {
+                        Directory.CreateDirectory(System.IO.Path.GetDirectoryName(icoPath));
+                        Directory.CreateDirectory(System.IO.Path.GetDirectoryName(pngPath));
+                        File.WriteAllBytes(icoPath, icoBytes);
+                        File.WriteAllBytes(pngPath, png512);
+                        foreach (string mirror in new[] {
+                            AppPaths.Installed("artwork", "pixelhaven-logo.png"),
+                            AppPaths.Installed("startpage", "assets", "pixelhaven-logo.png"),
+                            AppPaths.Installed("apps", "browser", "PixelHaven-StartPage-Extension", "assets", "pixelhaven-logo.png")
+                        })
+                        {
+                            try { if (Directory.Exists(System.IO.Path.GetDirectoryName(mirror))) File.WriteAllBytes(mirror, png512); } catch { }
+                        }
+                    }
+                    catch { }
+
+                    if (updateShortcuts) UpdateShortcutIcons(icoPath);
+
+                    var wpf = new BitmapImage();
+                    using (var ms = new MemoryStream(png256))
+                    {
+                        wpf.BeginInit(); wpf.StreamSource = ms; wpf.CacheOption = BitmapCacheOption.OnLoad; wpf.EndInit(); wpf.Freeze();
+                    }
+                    Drawing.Icon trayIco;
+                    using (var msIco = new MemoryStream(icoBytes)) { trayIco = new Drawing.Icon(msIco); }
+                    return new CrestBundle { WpfBitmap = wpf, TrayIcon = trayIco, IcoPath = icoPath, Initial = init };
+                }
+            }
+            catch
+            {
+                return new CrestBundle { WpfBitmap = ThemeCatalog.LoadImage(AppPaths.Asset("artwork", "pixelhaven-logo.png"), 128), TrayIcon = Drawing.SystemIcons.Application, IcoPath = AppPaths.Asset("icons", "pixelhaven-hub.ico"), Initial = init };
+            }
+        }
+    }
+
+    // =========================================================================
     // 100% NATIVE C# THEME ENGINE + DYNAMIC WALLPAPER NAME STAMP!
     // =========================================================================
     public static class NativeThemeEngine
@@ -887,7 +1238,8 @@ namespace PixelHavenApp
                 dynamic sc = shell.CreateShortcut(lnk);
                 sc.TargetPath = AppPaths.ExePath; sc.Arguments = "--hud";
                 sc.WorkingDirectory = System.IO.Path.GetDirectoryName(AppPaths.ExePath);
-                sc.IconLocation = AppPaths.InstalledOrAsset("icons", "pixelhaven-hub.ico");
+                string crestIco = AppPaths.Installed("icons", "player-crest.ico");
+                sc.IconLocation = File.Exists(crestIco) ? (crestIco + ",0") : AppPaths.InstalledOrAsset("icons", "pixelhaven-hub.ico");
                 sc.Description = "PixelHaven RPG HUD & Taskbar Theme";
                 sc.Save();
             }
@@ -1412,6 +1764,7 @@ namespace PixelHavenApp
         private Dictionary<string, TextBlock> _descs = new Dictionary<string, TextBlock>();
         private Dictionary<string, Button> _applyBtns = new Dictionary<string, Button>();
         private Dictionary<string, Button> _tbBtns = new Dictionary<string, Button>();
+        private Border _logoIn;
         private TextBlock _txtHeaderSub, _txtNameLbl, _txtWallHdr, _txtTbHdr, _txtStatus;
         private TextBox _txtPlayerName;
         private Button _btnSaveName, _btnLangEN, _btnLangID, _btnPickFile, _btnSetWall;
@@ -1444,11 +1797,24 @@ namespace PixelHavenApp
             _cfg = cfg; _hud = hud; _taskbarBar = taskbarBar; _tray = tray; _onRebuildTray = onRebuildTray;
             Width = 960; Height = 730; WindowStartupLocation = WindowStartupLocation.CenterScreen;
             ResizeMode = ResizeMode.CanMinimize; Background = ThemeCatalog.Brush("#141424"); Foreground = ThemeCatalog.Brush("#F4F1FF");
-            var ico = ThemeCatalog.LoadImage(AppPaths.Asset("icons", "pixelhaven-hub.ico"), 0);
-            if (ico != null) Icon = ico;
             BuildUI();
+            ApplyPlayerCrest(false);
             ApplyLocalization();
             RefreshUIHighlights();
+        }
+
+        public void ApplyPlayerCrest(bool updateShortcuts)
+        {
+            var crest = PixelCrestGenerator.Build(_cfg.playerName, updateShortcuts);
+            if (crest.WpfBitmap != null)
+            {
+                Icon = crest.WpfBitmap;
+                if (_logoIn != null) _logoIn.Background = new ImageBrush(crest.WpfBitmap) { Stretch = Stretch.Uniform };
+            }
+            if (_tray != null && crest.TrayIcon != null)
+            {
+                try { _tray.Icon = crest.TrayIcon; } catch { }
+            }
         }
 
         private Button Btn(string text, string bg, string fg, string border, double fs = 11, double rad = 8)
@@ -1473,9 +1839,8 @@ namespace PixelHavenApp
             hGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             hGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            var logoBmp = ThemeCatalog.LoadImage(AppPaths.Asset("artwork", "pixelhaven-logo.png"), 128);
-            var logoIn = new Border { CornerRadius = new CornerRadius(7) }; if (logoBmp != null) logoIn.Background = new ImageBrush(logoBmp) { Stretch = Stretch.Uniform };
-            var logoBox = new Border { Width = 48, Height = 48, CornerRadius = new CornerRadius(10), Background = ThemeCatalog.Brush("#141424"), BorderBrush = ThemeCatalog.Brush("#FF7A90"), BorderThickness = new Thickness(2), Padding = new Thickness(3), HorizontalAlignment = HorizontalAlignment.Left, Child = logoIn };
+            _logoIn = new Border { CornerRadius = new CornerRadius(7) };
+            var logoBox = new Border { Width = 48, Height = 48, CornerRadius = new CornerRadius(10), Background = ThemeCatalog.Brush("#141424"), BorderBrush = ThemeCatalog.Brush("#FF7A90"), BorderThickness = new Thickness(2), Padding = new Thickness(3), HorizontalAlignment = HorizontalAlignment.Left, Child = _logoIn };
 
             var hTitles = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 10, 0) };
             var br = new StackPanel { Orientation = Orientation.Horizontal };
@@ -1671,6 +2036,7 @@ namespace PixelHavenApp
             _cfg.playerName = val;
             _txtPlayerName.Text = val;
             AppPaths.SaveConfig(_cfg);
+            ApplyPlayerCrest(true);
             _hud.SyncVisuals();
             _taskbarBar.ApplyVisual(_cfg.preset, _cfg.taskbarStyle, _cfg.playerName);
             await Task.Run(() =>
@@ -1803,6 +2169,7 @@ namespace PixelHavenApp
 
             _cfg.preset = presetKey; _cfg.liveHeaders = doLiveHeaders; _cfg.stampWallpaperName = doStamp;
             AppPaths.SaveConfig(_cfg);
+            ApplyPlayerCrest(true);
 
             if (doLiveHeaders) WindowHeaderStyler.ApplyToOpenWindows(p, false);
             _taskbarBar.ApplyVisual(presetKey, _cfg.taskbarStyle, _cfg.playerName);
@@ -1840,13 +2207,12 @@ namespace PixelHavenApp
         {
             AppPaths.Init();
             var cfg = AppPaths.LoadConfig();
-            bool hudOnly = args != null && args.Any(a => a.Equals("--hud", StringComparison.OrdinalIgnoreCase));
+            bool hudOnly = args != null && args.Any(a => a.Equals("--hud", StringComparison.OrdinalIgnoreCase) || a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
 
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             Forms.NotifyIcon tray = new Forms.NotifyIcon { Text = "PixelHaven — Retro Anime Windows Theme", Visible = true };
-            string icoPath = AppPaths.Asset("icons", "pixelhaven-hub.ico");
-            if (File.Exists(icoPath)) { try { tray.Icon = new Drawing.Icon(icoPath); } catch { tray.Icon = Drawing.SystemIcons.Application; } }
-            else tray.Icon = Drawing.SystemIcons.Application;
+            var initCrest = PixelCrestGenerator.Build(cfg.playerName, false);
+            tray.Icon = initCrest.TrayIcon ?? Drawing.SystemIcons.Application;
 
             MainPickerWindow picker = null;
             TaskbarThemeOverlay taskbarBar = new TaskbarThemeOverlay();
